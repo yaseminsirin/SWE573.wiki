@@ -17,3 +17,12 @@ I tried the Wikidata API for the item Q80993, which is about software engineerin
 When I opened the link:
 https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q80993&format=json
 I got a JSON file as a result.
+
+"labels": {
+    "en": {"value": "Software engineering"},
+    "tr": {"value": "Yazılım mühendisliği"}
+},
+"descriptions": {
+    "en": {"value": "branch of engineering dealing with software"},
+    "tr": {"value": "Yazılım ile ilgilenen mühendislik dalı"}
+}
