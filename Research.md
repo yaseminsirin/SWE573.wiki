@@ -12,17 +12,16 @@ Git always keeps the history, so nothing is really deleted.
 3. What is Wikidata?
 Wikidata is a place where structured data is stored and shared. It works together with Wikipedia, but the difference is that the information is in a form that computers can also read and use. It helps connect information across many languages and projects.
 
-API Test with Q80993
-I tried the Wikidata API for the item Q80993, which is about software engineering.
-When I opened the link:
-https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q80993&format=json
-I got a JSON file as a result.
-
-"labels": {
-    "en": {"value": "Software engineering"},
-    "tr": {"value": "Yazılım mühendisliği"}
-},
-"descriptions": {
-    "en": {"value": "branch of engineering dealing with software"},
-    "tr": {"value": "Yazılım ile ilgilenen mühendislik dalı"}
+API Test with 
+SELECT ?game ?gameLabel ?developerLabel ?publicationDate
+WHERE {
+  ?game wdt:P31 wd:Q7889.   # video game
+  ?game wdt:P400 ?platform. # platform
+  VALUES ?platform { wd:Q48493 wd:Q94 } # iOS or Android
+  
+  OPTIONAL { ?game wdt:P178 ?developer. }        # developer
+  OPTIONAL { ?game wdt:P577 ?publicationDate. }  # publication date
+  
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". }
 }
+LIMIT 50
