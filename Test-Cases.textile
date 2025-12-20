@@ -1,0 +1,84 @@
+
+Test Scenario | Test Steps | Expected Result | Status
+-- | -- | -- | --
+Sign Up - Happy Path | 1. Click "Register". | Account created, user redirected to Dashboard, default balance (3 credits) assigned. | PASS
+ 
+2. Enter unique username, valid email, and strong password.
+ 
+3. Submit form.
+Sign Up - Missing Fields | 1. Leave "Username" field empty. | System displays "Username is required" validation error. Form is not submitted. | PASS
+ 
+2. Fill other fields.
+ 
+3. Click "Register".
+Sign Up - Duplicate User | 1. Enter an email address that is already registered. | System displays error. | PASS
+ 
+2. Submit form.
+Login - Invalid Credentials | 1. Enter valid username. | System displays "Invalid credentials" error message. Access denied. | PASS
+ 
+2. Enter wrong password.
+ 
+3. Click "Login".
+Create Offer - Happy Path | 1. Click "+". | Listing is created and appears in the "Offers" tab with the correct map marker. | PASS
+ 
+2. Fill Title, Desc, Duration (1).
+ 
+3. Select Location on Map.
+ 
+4. Click "Offer Service".
+Create Offer - Validation | 1. Leave "Title" and "Category" empty. | Validation prevents submission. Required fields are highlighted. | PASS
+ 
+2. Click "Offer Service".
+Create Group Offer | 1. Create offer. | Listing displays "Spots: 0/3". Allows multiple users to apply. | PASS
+ 
+2. Set Capacity to 3.
+ 
+3. Publish.
+Wikidata Tag Search | 1. Create listing. | API returns semantic tags (e.g., "acoustic guitar"). | PASS
+ 
+2. Type "Guitar" in Tag search bar.
+Wikidata - Edge Case | 1. Type obscure or complex keyword (e.g., "Hydroponic Gardening"). | Defect: API returns no results or irrelevant suggestions. | DEFECT
+Delete Own Listing | 1. Go to "My Profile". | Listing is removed from the Feed and Profile. | PASS
+ 
+2. Click "Delete" on an active listing.
+Location - Remote | 1. Check "Online/Remote" box. | Form submits successfully without coordinate data. | PASS
+ 
+2. Attempt to submit without map selection.
+Initiate Contact | 1. User B clicks "Contact" on User A's listing. | 1-on-1 Chat window opens. Interaction status becomes "Pending". | PASS
+Accept Request | 1. User A clicks "Accept" in the chat interface. | User B is added to participants. Status becomes "Accepted". | PASS
+Group Chat Trigger | 1. Create Offer with Capacity=2. | When 2nd user is accepted, system auto-creates a Group Chat with User A, B, and C. | PASS
+ 
+2. Accept User B.
+ 
+3. Accept User C.
+Completion & Payment | 1. Provider marks "Completed". | Transaction recorded. Participant balance -1, Provider balance +1. | PASS
+ 
+2. Participant clicks "Pay".
+Review System | 1. Transaction completed. | Reviews appear on profiles. Average ratings update correctly. | PASS
+ 
+2. Both users leave 5-star reviews.
+Send Message | 1. Type message in chat. | Message appears  for sender. | PASS
+ 
+2. Click Send.
+Receive Notification | 1. User B sends a message. | Red notification badge appears on User A's Navbar. | PASS
+ 
+2. User A is browsing a different tab.
+Forum - Create Topic | 1. Go to Forum -> New Topic. | Topic appears at the top of the Forum list. | PASS
+ 
+2. Select category "Help".
+ 
+3. Submit.
+Unauthorized Access | 1. Logout. | Redirected to Login page. Content is protected. | PASS
+ 
+2. Try to access /profile/URL directly.
+Admin - Delete Topic | 1. Login as Superuser. | Topic is removed from the database and frontend. | PASS
+ 
+2. Go to Admin Panel.
+ 
+3. Click "Delete" on a Forum Topic.
+Admin - Delete Listing | 1. Login as Superuser. | Defect: Server returns 500 Internal Server Error. Listing is not deleted. | DEFECT
+ 
+2. Go to Admin Panel.
+ 
+3. Click "Delete" on a Service Offer.
+
